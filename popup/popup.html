@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GLS Moodle Clean</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="hdr">
+    <div class="brand">
+      <img src="../icons/icon-48.png" alt="" class="brand-icon" width="28" height="28">
+      <div>
+        <div class="brand-title">GLS Moodle Clean</div>
+        <div class="status-line" id="statusLine">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">btech.glsmoodle.in</span>
+        </div>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <button type="button" class="glass-switch" id="toggleTheme" role="switch" aria-checked="false" aria-label="Toggle dark mode" title="Switch light / dark mode">
+        <span class="glass-thumb" aria-hidden="true"></span>
+        <span class="glass-ico glass-sun" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity="0.22"/><path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
+        </span>
+        <span class="glass-ico glass-moon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.3 14.5A8.2 8.2 0 1 1 9.5 3.7a6.6 6.6 0 0 0 10.8 10.8z" fill="currentColor" fill-opacity="0.22"/></svg>
+        </span>
+      </button>
+      <label class="switch" title="Enable or disable redesign">
+        <input type="checkbox" id="toggleEnabled" aria-label="Enable GLS Moodle Clean">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </header>
+
+  <main class="stack" id="controlsStack">
+    <!-- Division Filter -->
+    <section class="card">
+      <div class="card-head">
+        <span class="card-label">Division filter</span>
+        <span class="card-sub">Timeline &amp; Upcoming</span>
+      </div>
+      <div class="segmented" role="group" aria-label="Filter by division">
+        <button type="button" class="seg-btn" data-div="all">All</button>
+        <button type="button" class="seg-btn" data-div="A">Div A</button>
+        <button type="button" class="seg-btn" data-div="B">Div B</button>
+      </div>
+    </section>
+
+    <!-- Filename Helper -->
+    <section class="card">
+      <div class="card-head">
+        <span class="card-label">Filename helper</span>
+        <button type="button" class="ghost-link" id="useProfileBtn" hidden>Use profile name</button>
+      </div>
+      <div class="fn-row">
+        <div class="field">
+          <label for="fnDiv">Div</label>
+          <input id="fnDiv" type="text" maxlength="4" placeholder="B" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="fnSr">Sr. No.</label>
+          <input id="fnSr" type="text" maxlength="10" placeholder="12" autocomplete="off">
+        </div>
+        <div class="field field-grow">
+          <label for="fnName">Full name</label>
+          <input id="fnName" type="text" maxlength="64" placeholder="Manan Gevaria" autocomplete="off">
+        </div>
+      </div>
+      <div class="fn-opts">
+        <div class="mini-seg" role="group" aria-label="Separator">
+          <button type="button" class="mini-btn" data-sep="_" title="Underscore">_</button>
+          <button type="button" class="mini-btn" data-sep="-" title="Hyphen">-</button>
+          <button type="button" class="mini-btn" data-sep=" " title="Space">Space</button>
+        </div>
+        <label class="ext-check">
+          <input type="checkbox" id="fnPdf">
+          <span>.pdf</span>
+        </label>
+      </div>
+      <div class="preview-box">
+        <span class="preview-text is-empty" id="fnPreview">Division_SrNo_FullName</span>
+        <button type="button" class="copy-btn" id="copyFnBtn" disabled>Copy</button>
+      </div>
+    </section>
+
+    <!-- Preferences -->
+    <section class="card card-list">
+      <label class="pref-row">
+        <div>
+          <div class="pref-title">Compact sidebar rail</div>
+          <div class="pref-desc">Collapse courses to color dots</div>
+        </div>
+        <span class="switch switch-sm">
+          <input type="checkbox" id="toggleCompactSidebar">
+          <span class="slider"></span>
+        </span>
+      </label>
+
+      <label class="pref-row">
+        <div>
+          <div class="pref-title">Editorial course covers</div>
+          <div class="pref-desc">Clean pastel banners &amp; subject icons</div>
+        </div>
+        <span class="switch switch-sm">
+          <input type="checkbox" id="toggleBanners">
+          <span class="slider"></span>
+        </span>
+      </label>
+
+      <label class="pref-row">
+        <div>
+          <div class="pref-title">Deadline countdowns</div>
+          <div class="pref-desc">Color-coded due-time badges</div>
+        </div>
+        <span class="switch switch-sm">
+          <input type="checkbox" id="toggleCountdowns">
+          <span class="slider"></span>
+        </span>
+      </label>
+
+      <label class="pref-row">
+        <div>
+          <div class="pref-title">Compact card spacing</div>
+          <div class="pref-desc">Slightly tighter dashboard padding</div>
+        </div>
+        <span class="switch switch-sm">
+          <input type="checkbox" id="toggleDensity">
+          <span class="slider"></span>
+        </span>
+      </label>
+
+      <label class="pref-row">
+        <div>
+          <div class="pref-title">Hide Online users block</div>
+          <div class="pref-desc">Declutter the right sidebar</div>
+        </div>
+        <span class="switch switch-sm">
+          <input type="checkbox" id="toggleHideOnline">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </section>
+  </main>
+
+  <footer class="ftr">
+    <span>Stored locally · Zero tracking</span>
+    <a href="https://btech.glsmoodle.in/my/" target="_blank" rel="noreferrer" class="open-link">Open Moodle →</a>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

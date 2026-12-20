@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "GLS Moodle Clean",
+  "version": "1.6.0",
+  "description": "Clean Notion/Apple-inspired light redesign for GLS B.Tech Moodle with deadline countdowns, Div A/B filtering, editorial course cards, filename helper, and cleaner course documents.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://btech.glsmoodle.in/*"
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "GLS Moodle Clean",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://btech.glsmoodle.in/*"
+      ],
+      "js": [
+        "scripts/early-boot.js"
+      ],
+      "css": [
+        "styles/moodle-clean.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://btech.glsmoodle.in/*"
+      ],
+      "js": [
+        "scripts/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
